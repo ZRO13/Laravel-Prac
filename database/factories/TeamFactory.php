@@ -14,14 +14,15 @@ class TeamFactory extends Factory
      *
      * @return array<string, mixed>
      */
-    protected $category = ["Prebenjamines", "Benjamines", "Alevines", "Infantiles", "Cadete Junior", "Senior"];
-    protected $gender = ["Female", "Male", "Mix"];
+    protected $categories = ["Prebenjamines", "Benjamines", "Alevines", "Infantiles", "Cadete Junior", "Senior"];
+    protected $genero = ["female", "male", "other"];
+
     public function definition(): array
     {
         return [
-            'name' => "team - ".fake()->city(),
-            'gender' => $this->gender[fake()->numberBetween(0, 2)],
-            'category' => $this->category[fake()->numberBetween(0, 5)],
+            'name' => "team - " . fake()->city(),
+            'genero' => fake()->randomElement($this->genero),
+            'category' => fake()->randomElement($this->categories),
         ];
     }
 }

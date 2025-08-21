@@ -107,4 +107,29 @@ class PlayerController extends Controller
             'msg' => "User created successfully " . $player,
         ], 200);
     }
+    public function show_medical_report($id)
+    {
+        $player = Player::find($id);
+        if ($player) {
+            return response()->json($player->medicalRecord, 200);
+        } else {
+            $data = [
+                'msg' => "player not fount with id:" . $id,
+            ];
+            return response()->json($data, 404);
+        }
+    }
+
+    public function show_player_teams($id)
+    {
+        $player = Player::find($id);
+
+        if ($player) {
+            return response()->json($player->teams, 200);
+        } else {
+            return response()->json([
+                'msg' => "player not found with id: " . $id,
+            ], 404);
+        }
+    }
 }
